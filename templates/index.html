@@ -95,7 +95,7 @@
 					<p class="about-me-desc">
 						<strong>4년 8개월간</strong> 데이터 엔지니어로서 <strong>데이터 파이프라인 구축 및 운영 경험</strong>을 쌓아왔습니다.<br>
 						Python 기반 자동화 도구와 QGIS 플러그인 개발로 <strong>반복 업무 효율을 극대화</strong>했으며, Java/Spring 백엔드를 통해 데이터 적재부터 서비스 연동까지 전체 흐름을 주도적으로 다루었습니다. 또한, <strong>Scikit-Learn 등 분석 라이브러리를 활용한 전처리 및 모델링 역량</strong>은 물론, JavaScript와 Streamlit을 이용한 <strong>데이터 시각화·대시보드 개발 경험</strong>까지 두루 갖추고 있습니다.<br>
-						Jira와 Confluence 기반의 원활한 협업 능력을 바탕으로, 현재는 dbt와 Airflow를 활용한 <strong>ELT 환경을 구축</strong>하며 데이터 엔지니어링 전문성을 지속적으로 넓혀가고 있습니다.
+						Jira와 Confluence 기반의 원활한 협업 능력을 바탕으로, 현재는 dbt와 Airflow를 활용한 <strong>ETL 환경을 구축</strong>하며 데이터 엔지니어링 전문성을 지속적으로 넓혀가고 있습니다.
 					</p>
 				</div>
 
@@ -155,7 +155,7 @@
 						<span class="tag">PowerShell</span>
 					</div>
 
-					<div class="category">Data/ELT</div>
+					<div class="category">Data/ETL</div>
 					<div class="tags">
 						<span class="tag">dbt</span>
 						<span class="tag">Apache Airflow(Cosmos)</span>
@@ -268,10 +268,10 @@
 						</article>
 						<article class="item">
 							<header>
-								<h3>IoT 성능 모니터링 (APM)</h3>
+								<h3>실시간 날씨 대시보드</h3>
 								<hr>
 								<p class="project-content">
-									가상 IoT 환경의 서버 상태를 분석하는 실시간 모니터링 대시보드
+									WeatherAPI 연동 다중 도시 실시간 날씨·대기질 대시보드
 								</p>
 								<br>
 								<button onclick="openModal('modal5')">더 알아보기</button>
@@ -307,7 +307,7 @@
 								<h3>스타벅스 실적 데이터 파이프라인</h3>
 								<hr>
 								<p class="project-content">
-									SEC 실적발표 수집부터 DuckDB, dbt, Airflow, Streamlit으로 이어지는 매출 분해 분석
+									SEC 실적발표 데이터 수집 및 분석 대시보드 파이프라인 구축
 								</p>
 								<br>
 								<button onclick="openModal('modal8')">더 알아보기</button>
@@ -693,51 +693,47 @@
 				<div class="modal-content">
 					<span class="modal-close-icon" onclick="closeModal('modal5')">&times;</span>
 					<div class="social-icons">
-						<h5>실시간 IoT 서버 모니터링 대시보드
-							<a href="https://github.com/sujinbang/iot-monitor" target="_blank" title="GitHub">
+						<h5>실시간 날씨 대시보드
+							<a href="https://github.com/sujinbang/WeatherAPI" target="_blank" title="GitHub">
 								<i class="fab fa-github"></i>
 							</a>
 						</h5>
 					</div>
 					<hr>
 					<div class="modal-date">
-						2026.09 ~ (개인 프로젝트)<br>
+						개인 프로젝트<br>
 					</div>
 					<br>
 					<div class="modal-title">
 						<h6>📌 Summary & Architecture</h6>
 						<hr>
 						<div class="modal-summary">
-							<span class="modal-highlight">3-Tier 컴포넌트 기반 실시간 모니터링 시스템</span><br>
-							- <strong>가상 IoT 트래픽 생성기:</strong> 고의적인 응답 지연과 에러를 반환하는 테스트 API 서버<br>
-							- <strong>헬스체크 워커(Worker):</strong> 2초 주기로 상태를 폴링(Polling)하는 백그라운드 수집기<br>
-							- <strong>시각화 대시보드:</strong> 실시간 메트릭을 사용자에게 보여주는 프론트엔드 환경
+							<span class="modal-highlight">WeatherAPI 연동 실시간 날씨 대시보드</span><br>
+							- <strong>Node.js 프록시 서버:</strong> API 키를 서버(.env)에만 두어 브라우저 노출을 차단하고, 정적 파일도 함께 서빙<br>
+							- <strong>프론트엔드:</strong> 빌드 없이 순수 HTML/JS로 동작, SVG 차트로 시간별 기온·강수확률 시각화<br>
+							- <strong>주요 기능:</strong> 다중 도시 검색(자동완성), 현재 날씨, 대기질(AQI), 시간별 차트, 3일 예보, 자동 갱신, 다크 모드
 						</div>
 						<br>
 						<h6>🛠️ TroubleShooting & Deep Dive</h6>
 						<hr>
 						<div class="modal-summary">
-							<span class="modal-highlight">1. 시계열 메트릭 수집 및 적재 구조 구현</span><br>
-							- 서버의 응답 지연(Latency) 시간과 HTTP 상태 코드(Success/Fail)를 SQLite에 시계열로 적재하고, 이를 프론트엔드 대시보드에서 즉각 조회하는 데이터 수집(Metric Collection) 파이프라인 구현
+							<span class="modal-highlight">1. API 키 보호를 위한 프록시 구조</span><br>
+							- 브라우저가 WeatherAPI를 직접 호출하지 않고 /api/weather, /api/search 엔드포인트만 호출하도록 설계하여 키 노출 방지
 							<br><br>
-							<span class="modal-highlight">2. 실시간 장애 포착 시각화 (APM)</span><br>
-							- 지속적으로 쌓이는 시계열 데이터를 ApexCharts 등을 활용해 부드럽게 렌더링하고, 서버 타임아웃 및 장애 발생 시점을 차트 상에 직관적으로 강조 표시하여 즉각적인 장애 인지 가능
+							<span class="modal-highlight">2. 서버 캐시를 통한 호출 한도 절약</span><br>
+							- 동일 요청을 60초간 서버에서 캐싱하여 외부 API 호출 횟수를 줄이고 응답 속도 개선
 						</div>
 						<br>
 						<h6>⚙ Setup & Usage</h6>
 						<hr>
 						<div class="modal-summary">
-							<div class="setup-step">1. 가상 API 서버 실행 (포트 4000)</div>
+							<div class="setup-step">1. 환경 변수 설정 (WEATHERAPI_KEY 입력)</div>
 							<div class="setup-content">
-								cd target-api && node server.js
+								cp .env.example .env
 							</div>
-							<div class="setup-step">2. 헬스체크 워커 실행 (2초마다 모니터링 시작)</div>
+							<div class="setup-step">2. 서버 실행 (Node.js 18 이상, 포트 3000)</div>
 							<div class="setup-content">
-								cd monitor-worker && node worker.js
-							</div>
-							<div class="setup-step">3. 프론트엔드 대시보드 실행 (포트 3000)</div>
-							<div class="setup-content">
-								cd dashboard && npm run dev
+								npm start
 							</div>
 						</div>
 					</div>
