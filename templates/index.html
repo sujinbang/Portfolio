@@ -770,7 +770,7 @@
 						<div class="modal-summary">
 							이슈 현황 데이터를 자동으로 분류하기 위해 문자열 기반 카테고리 분류 예측 모델을 개발했습니다.<br>
 							이슈 제목이나 설명에 포함된 텍스트 데이터를 전처리하고, 머신러닝 알고리즘을 활용하여 각 이슈를 적절한 카테고리로 분류하도록 설계했습니다.<br>
-							이를 통해 수작업 분류의 비효율성을 줄이고 분류 정확도를 향상시켰습니다.
+							이를 통해 특정 클래스로의 예측 편향과 분류 기준의 한계를 확인했습니다.
 						</div>
 						<br>
 						<h6>💡 Background</h6>
@@ -1250,7 +1250,7 @@
 							・ 데이터 전처리<br>
 							&nbsp&nbsp&nbsp&nbsp・ 토큰화: 한국어(konlpy), 영어(nltk, spaCy)<br>
 							&nbsp&nbsp&nbsp&nbsp・ 임베딩: TF-IDF, Word2Vec, TF-IDF + Word2Vec 조합<br>
-							&nbsp&nbsp&nbsp&nbsp・ 불균형 데이터 처리: KMeans 클러스터링 (Elbow 방법으로 k값 최적화)<br>
+							&nbsp&nbsp&nbsp&nbsp・ 데이터 분포 확인: KMeans 클러스터링 (Elbow 방법으로 k값 최적화)<br>
 							・ 모델링 및 최적화<br>
 							&nbsp&nbsp&nbsp&nbsp・ 로지스틱 회귀 모델을 활용한 이슈 유형 분류<br>
 							&nbsp&nbsp&nbsp&nbsp・ Grid Search를 통한 하이퍼파라미터 튜닝으로 모델 성능 최적화<br>
